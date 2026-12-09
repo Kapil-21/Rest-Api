@@ -30,11 +30,29 @@ public class StudentService {
         return null;
     }
 
-    public Student deleteStudent(Long id){
+    public String deleteStudent(Long id){
         Boolean isexist = studentrepository.existsById(id);
-        if (isexist) {
 
+        if (isexist) {
+            studentrepository.deleteById(id);
 
         }
+        return "the "+ id +" is deleted";
+    }
+
+    public Student updateStudent(Student student, Long id){
+        Optional<Student> isexisted = studentrepository.findById(id);
+        if(isexisted.isEmpty()){
+            return null;
+        }
+        Student savedetails = isexisted.get();
+        savedetails.setId(student.getId());
+        savedetails.setName(student.getName());
+        savedetails.setRoll_name(student.getRoll_name());
+        savedetails.setAddress(student.getAddress());
+        savedetails.setEmail(student.getEmail());
+        savedetails.setAge(student.getAge());
+
+        return studentrepository.save(savedetails);
     }
 }

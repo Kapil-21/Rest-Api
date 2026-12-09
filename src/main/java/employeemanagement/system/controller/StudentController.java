@@ -36,11 +36,18 @@ public class StudentController {
     }
 
     @DeleteMapping("/deletestudent")
-    public Student getDelete(@RequestParam Long id){
-        Student studentdeleted = studentservice.deleteStudent(Long id);
+    public String getDelete(@RequestParam Long id){
+        String studentdeleted = studentservice.deleteStudent(id);
 
         return studentdeleted;
     }
+    @PutMapping("/studentupdate")
+    public Student updateStudent(@RequestParam Long id,
+                                @RequestBody Student studentbody){
+        Student updatedstudent = studentservice.updateStudent(studentbody, id);
+        return  updatedstudent;
+    }
+
 
 
 
