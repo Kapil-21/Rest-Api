@@ -48,7 +48,10 @@ public class StudentController {
         return  updatedstudent;
     }
 
-
-
+    @PatchMapping("/softdelete")
+    public Student softDelete(@RequestParam Long id){
+        Student softdeleted = studentservice.softDeleteStudent(id);
+        return softdeleted;
+    }
 
 }

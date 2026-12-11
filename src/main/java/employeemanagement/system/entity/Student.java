@@ -2,18 +2,22 @@ package employeemanagement.system.entity;
 
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 
 @Entity
 public class Student {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
     private String name;
     private String roll_name;
     private int age;
     private String email;
     private String address;
+    private Boolean delete;
 
     public void setName(String name) {
         this.name = name;
@@ -49,6 +53,14 @@ public class Student {
 
     public String getRoll_name() {
         return roll_name;
+    }
+
+    public Boolean getDelete() {
+        return delete;
+    }
+
+    public void setDelete(Boolean delete) {
+        this.delete = delete;
     }
 
     public int getAge() {
